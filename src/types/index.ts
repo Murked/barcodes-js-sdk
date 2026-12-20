@@ -259,3 +259,180 @@ export interface BarcodeLookupBySkuQuery {
     sizerun?: boolean;
     is_verified?: boolean;
 }
+
+export interface BarcodeBulkLookupOptions {
+    fields?: BarcodeLookupFields;
+    show_data?: 0 | 1;
+}
+
+export interface BarcodeBulkLookupItem {
+    found: boolean;
+    product?: BarcodeLookupProduct;
+    barcode?: BarcodeLookupBarcode;
+    message?: string;
+    [key: string]: unknown;
+}
+
+export interface BarcodeBulkLookupResponse extends V2SuccessEnvelope {
+    count: number;
+    matched: number;
+    missed: number;
+    calls_used: number;
+    results: Record<string, BarcodeBulkLookupItem>;
+}
+
+export type PriceSiteSlug =
+    | "all"
+    | "stockx"
+    | "alias"
+    | "klekt"
+    | "sneak"
+    | "nordicsneakers"
+    | "kickscrew"
+    | "woovin"
+    | "kaufland"
+    | "ebay"
+    | "sneakerask"
+    | "hypeboost"
+    | "laced"
+    | "limitedresell"
+    | "poizon";
+
+export interface PriceLookupQuery {
+    sites?: PriceSiteSlug | PriceSiteSlug[] | string;
+    currency?: string;
+    market?: string | string[];
+    region?: string;
+    consign?: "false" | "true" | "both";
+    fresh?: "auto" | "cache";
+    seller_level?: 1 | 2 | 3 | 4 | 5;
+    include_cashout?: boolean;
+    is_slug?: boolean;
+    slug_store?: "stockx" | "alias" | "goat";
+}
+
+export interface PriceBatchQuery {
+    sites?: PriceSiteSlug | PriceSiteSlug[] | string;
+    currency?: string;
+    market?: string | string[];
+    region?: string;
+    consign?: "false" | "true" | "both";
+    seller_level?: 1 | 2 | 3 | 4 | 5;
+    include_cashout?: boolean;
+}
+
+export interface PriceHistoryQuery {
+    sites?: PriceSiteSlug | PriceSiteSlug[] | string;
+    currency?: string;
+    market?: string | string[];
+    region?: string;
+    consign?: "false" | "true" | "both";
+    days?: number;
+    size?: string;
+}
+
+export interface PriceSizeEntry {
+    as_of: string;
+    size: string | null;
+    us: string | null;
+    eu: string | null;
+    uk: string | null;
+    price?: number | null;
+    ask?: number | null;
+    bid: number | null;
+    last_sale?: number | null;
+    global_indicator?: number | null;
+    sales: number | null;
+    payout_estimate?: number | null;
+}
+
+export interface PriceSiteBlock {
+    site: string;
+    currency: string;
+    market: string | null;
+    region?: string | null;
+    is_consign: boolean;
+    as_of: string;
+    fee_basis?: Record<string, unknown>;
+    sizes: PriceSizeEntry[];
+}
+
+export interface PriceResultPayload {
+    style_code: string;
+    query: Record<string, unknown>;
+    as_of: string;
+    is_stale: boolean;
+    refreshing_sites?: string[];
+    sites: PriceSiteBlock[];
+}
+
+export interface PriceLookupResponse extends V2SuccessEnvelope {
+    results: PriceResultPayload;
+}
+
+export interface PriceBatchItem {
+    found: boolean;
+    data?: PriceResultPayload;
+    message?: string;
+}
+
+export interface PriceBatchResponse extends V2SuccessEnvelope {
+    query: Record<string, unknown>;
+    count: number;
+    matched: number;
+    missed: number;
+    calls_used: number;
+    results: Record<string, PriceBatchItem>;
+}
+
+export interface PriceHistoryPoint {
+    date: string;
+    min_ask: number | null;
+    median_ask: number | null;
+    max_ask: number | null;
+    size_count: number;
+}
+
+export interface PriceHistorySeries {
+    site: string;
+    currency: string;
+    market: string | null;
+    region?: string | null;
+    is_consign: boolean;
+    points: PriceHistoryPoint[];
+}
+
+export interface PriceHistoryResponse extends V2SuccessEnvelope {
+    results: {
+        style_code: string;
+        days: number;
+        size: string | null;
+        series: PriceHistorySeries[];
+    };
+}
+
+export interface CustomsTariffsQuery {
+    destination?: "DE" | "GB";
+    upper_material?: string;
+    category?: string;
+}
+
+export interface CustomsTariffsResponse extends V2SuccessEnvelope {
+    tariffs: unknown[];
+    [key: string]: unknown;
+}
+
+export interface CustomsEstimateBody {
+    destination: "DE" | "GB";
+    item_value: number;
+    currency?: string;
+    shipping?: number;
+    tariff_code?: string;
+    upper_material?: string;
+    style_code?: string;
+}
+
+export interface CustomsEstimateResponse extends V2SuccessEnvelope {
+    estimate: Record<string, unknown>;
+    [key: string]: unknown;
+}

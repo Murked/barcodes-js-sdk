@@ -1,7 +1,7 @@
 {
   "name": "@barcodesgg/sdk",
-  "version": "1.0.2",
-  "description": "Official SDK for Barcodes.gg API",
+  "version": "1.1.0",
+  "description": "Official TypeScript SDK for Barcodes.gg API (barcodes, products, multi-marketplace prices, history, bulk lookup, customs)",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",

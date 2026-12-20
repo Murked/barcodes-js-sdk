@@ -44,8 +44,11 @@ const sdk = createSdk({
 Client usage:
 
 - `sdk.products.search(...)`
-- `sdk.barcodes.lookup(...)`
+- `sdk.barcodes.lookup(...)` / `sdk.barcodes.lookupBulk(...)`
+- `sdk.prices.byStyleCode(...)` / `sdk.prices.byBarcode(...)` / `sdk.prices.batch(...)` / `sdk.prices.history(...)`
+- `sdk.customs.tariffs(...)` / `sdk.customs.estimate(...)`
 - `sdk.tokens.usage()`
+- `sdk.client.lastQuota` (`{ callsCost, callsRemaining }` parsed from `X-Calls-Cost` / `X-Calls-Remaining`)
 
 ## Endpoints
 
@@ -170,6 +173,59 @@ const response = await sdk.barcodes.lookup("1234567890123", {
 const response = await sdk.barcodes.lookupBySku("DZ5485-612", {
   sizerun: false,
   is_verified: true,
+});
+```
+
+#### Bulk lookup up to 100 barcodes
+
+```ts
+const bulk = await sdk.barcodes.lookupBulk(
+  ["0195245980597", "0196153939337"],
+  { fields: "*" }
+);
+console.log(bulk.matched, bulk.calls_used, sdk.client.lastQuota);
+```
+
+### Prices
+
+#### Resale prices by style code or barcode (StockX, Alias & EU marketplaces)
+
+```ts
+const prices = await sdk.prices.byStyleCode("DD1391-100", {
+  sites: ["stockx", "alias", "laced"],
+  market: "EU",
+  currency: "EUR",
+  seller_level: 2,
+});
+
+const byGtin = await sdk.prices.byBarcode("0195245980597", {
+  sites: "all",
+  currency: "EUR",
+});
+```
+
+#### Batch cached prices (up to 25 SKUs) & price history (1–365 days)
+
+```ts
+const batch = await sdk.prices.batch(["DD1391-100", "DZ5485-612"], {
+  sites: "stockx,alias",
+});
+
+const history = await sdk.prices.history("DD1391-100", {
+  days: 90,
+  size: "44",
+});
+```
+
+### Customs (DE & GB duty/VAT estimator)
+
+```ts
+const tariffs = await sdk.customs.tariffs({ destination: "DE" });
+const estimate = await sdk.customs.estimate({
+  destination: "DE",
+  item_value: 220,
+  currency: "EUR",
+  style_code: "DD1391-100",
 });
 ```
 

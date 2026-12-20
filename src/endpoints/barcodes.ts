@@ -1,5 +1,7 @@
 import { ApiClient } from "../core/client";
 import {
+    BarcodeBulkLookupOptions,
+    BarcodeBulkLookupResponse,
     BarcodeLookupBySkuQuery,
     BarcodeLookupBySkuResponse,
     BarcodeLookupQuery,
@@ -17,6 +19,19 @@ export function createBarcodeEndpoints(client: ApiClient) {
 
             return client.get<BarcodeLookupResponse>(`/barcode/lookup/${encodedBarcode}`, {
                 fields,
+            });
+        },
+
+        lookupBulk(barcodes: string[], options?: BarcodeBulkLookupOptions) {
+            const fields =
+                !options?.fields || options.fields === "*"
+                    ? "*"
+                    : options.fields.map((value) => value.trim()).filter(Boolean).join(",");
+
+            return client.post<BarcodeBulkLookupResponse>(`/barcode/lookup/bulk`, {
+                barcodes,
+                fields,
+                ...(options?.show_data !== undefined ? { show_data: options.show_data } : {}),
             });
         },
 

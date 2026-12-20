@@ -18,11 +18,17 @@ interface ApiErrorEnvelope {
     message?: string | Record<string, string[]>;
 }
 
+export interface QuotaSnapshot {
+    callsCost: number | null;
+    callsRemaining: number | null;
+}
+
 export class ApiClient {
     private baseUrl: string;
     private apiKey: string;
     private fetch: Fetcher;
     private throwOnApiError: boolean;
+    public lastQuota: QuotaSnapshot = { callsCost: null, callsRemaining: null };
 
     constructor(options: ClientOptions) {
         if (!options.apiKey?.trim()) {
@@ -50,6 +56,15 @@ export class ApiClient {
                 ...init?.headers,
             },
         });
+
+        const costHeader = res.headers.get("x-calls-cost");
+        const remainingHeader = res.headers.get("x-calls-remaining");
+        if (costHeader !== null || remainingHeader !== null) {
+            this.lastQuota = {
+                callsCost: costHeader !== null && !Number.isNaN(Number(costHeader)) ? Number(costHeader) : null,
+                callsRemaining: remainingHeader !== null && !Number.isNaN(Number(remainingHeader)) ? Number(remainingHeader) : null,
+            };
+        }
 
         let data: unknown;
         const contentType = res.headers.get("content-type") ?? "";
