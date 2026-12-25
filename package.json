@@ -2,6 +2,29 @@
   "name": "@barcodesgg/sdk",
   "version": "1.1.0",
   "description": "Official TypeScript SDK for Barcodes.gg API (barcodes, products, multi-marketplace prices, history, bulk lookup, customs)",
+  "keywords": [
+    "barcodes.gg",
+    "barcode-lookup",
+    "upc-lookup",
+    "ean",
+    "gtin",
+    "style-code",
+    "sneakers",
+    "sneaker-api",
+    "sneaker-prices",
+    "resale-prices",
+    "price-history",
+    "api-client",
+    "typescript"
+  ],
+  "homepage": "https://barcodes.gg/sneaker-price-api",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Murked/barcodes-js-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Murked/barcodes-js-sdk/issues"
+  },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
