@@ -3,7 +3,7 @@
 Official TypeScript SDK for the Barcodes.gg V2 API.
 
 Use it to find a sneaker from a UPC, EAN or GTIN barcode, to look up a style code, and to read resale prices and price history.
-You need an API token from [Barcodes.gg](https://barcodes.gg/sneaker-price-api). The full reference is in the [API documentation](https://barcodes.gg/guide/docs).
+You need an API token from [Barcodes.gg](https://barcodes.gg/sneaker-price-api). The full reference is in the [API documentation](https://barcodes.gg/guide/docs/introduction/).
 
 ## Installation
 
