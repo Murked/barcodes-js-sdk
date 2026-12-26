@@ -4,23 +4,25 @@ import {
     BarcodeBulkLookupResponse,
     BarcodeLookupBySkuQuery,
     BarcodeLookupBySkuResponse,
+    BarcodeLookupFullResponse,
+    BarcodeLookupPartialResponse,
     BarcodeLookupQuery,
-    BarcodeLookupResponse,
 } from "../types";
 
 export function createBarcodeEndpoints(client: ApiClient) {
-    return {
-        lookup(barcode: string, query: BarcodeLookupQuery) {
-            const encodedBarcode = encodeURIComponent(barcode);
-            const fields =
-                query.fields === "*"
-                    ? "*"
-                    : query.fields.map((value) => value.trim()).filter(Boolean).join(",");
+    function lookup(barcode: string, query?: { fields: "*" }): Promise<BarcodeLookupFullResponse>;
+    function lookup(barcode: string, query: BarcodeLookupQuery): Promise<BarcodeLookupPartialResponse>;
+    function lookup(barcode: string, query: BarcodeLookupQuery = { fields: "*" }): Promise<unknown> {
+        const fields =
+            query.fields === "*"
+                ? "*"
+                : query.fields.map((value) => value.trim()).filter(Boolean).join(",");
 
-            return client.get<BarcodeLookupResponse>(`/barcode/lookup/${encodedBarcode}`, {
-                fields,
-            });
-        },
+        return client.get(`/barcode/lookup/${encodeURIComponent(barcode)}`, { fields });
+    }
+
+    return {
+        lookup,
 
         lookupBulk(barcodes: string[], options?: BarcodeBulkLookupOptions) {
             const fields =

@@ -148,7 +148,7 @@ export interface BarcodeLookupProduct {
     product_release_date: string | null;
     product_retail_price: string | number | null;
     product_image: string | null;
-    product_sizes: string[];
+    product_sizes: (string | number)[];
     product_added: string | null;
     product_updated: string | null;
     product_data?: unknown;
@@ -162,14 +162,16 @@ export interface BarcodeLookupBarcode {
     product_size: BarcodeProductSize;
 }
 
-export type BarcodeLookupResponse =
-    | (V2SuccessEnvelope & {
-          product: BarcodeLookupProduct;
-          barcode: BarcodeLookupBarcode;
-      })
-    | (V2SuccessEnvelope & {
-          [key: string]: unknown;
-      });
+/** The answer for fields "*". */
+export interface BarcodeLookupFullResponse extends V2SuccessEnvelope {
+    product: BarcodeLookupProduct;
+    barcode: BarcodeLookupBarcode;
+}
+
+/** The answer for a list of fields. */
+export type BarcodeLookupPartialResponse = V2SuccessEnvelope & { [key: string]: unknown };
+
+export type BarcodeLookupResponse = BarcodeLookupFullResponse | BarcodeLookupPartialResponse;
 
 export interface BarcodeBySkuRecord {
     product_barcode_type: string;
