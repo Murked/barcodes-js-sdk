@@ -6,6 +6,9 @@ import {
     PriceHistoryResponse,
     PriceLookupQuery,
     PriceLookupResponse,
+    SoldFiltersResponse,
+    SoldSearchQuery,
+    SoldSearchResponse,
 } from "../types";
 
 function normalizePriceQuery(query?: PriceLookupQuery) {
@@ -18,6 +21,12 @@ function normalizePriceQuery(query?: PriceLookupQuery) {
         sites: Array.isArray(query.sites) ? query.sites.join(",") : query.sites,
         market: Array.isArray(query.market) ? query.market.join(",") : query.market,
     };
+}
+
+// The API reads item specifics as aspects[Color]=Black.
+function normalizeSoldQuery({ aspects, ...query }: SoldSearchQuery) {
+    const specifics = Object.entries(aspects ?? {}).map(([name, value]) => [`aspects[${name}]`, value]);
+    return { ...query, ...Object.fromEntries(specifics) };
 }
 
 export function createPriceEndpoints(client: ApiClient) {
@@ -48,6 +57,14 @@ export function createPriceEndpoints(client: ApiClient) {
                 ...(query?.days !== undefined ? { days: query.days } : {}),
                 ...(query?.size !== undefined ? { size: query.size } : {}),
             });
+        },
+
+        sold(query: SoldSearchQuery) {
+            return client.get<SoldSearchResponse>(`/prices/sold`, normalizeSoldQuery(query));
+        },
+
+        soldFilters(query: Omit<SoldSearchQuery, "sort" | "page" | "count" | "raw">) {
+            return client.get<SoldFiltersResponse>(`/prices/sold/filters`, normalizeSoldQuery(query));
         },
     };
 }

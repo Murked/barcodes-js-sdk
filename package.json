@@ -1,7 +1,7 @@
 {
   "name": "@barcodesgg/sdk",
-  "version": "1.1.0",
-  "description": "Official TypeScript SDK for Barcodes.gg API (barcodes, products, multi-marketplace prices, history, bulk lookup, customs)",
+  "version": "1.2.0",
+  "description": "Official TypeScript SDK for Barcodes.gg API (barcodes, products, multi-marketplace prices, history, eBay sold prices, bulk lookup, customs)",
   "keywords": [
     "barcodes.gg",
     "barcode-lookup",
@@ -15,7 +15,9 @@
     "resale-prices",
     "price-history",
     "api-client",
-    "typescript"
+    "typescript",
+    "ebay-sold-prices",
+    "ebay-sold-listings"
   ],
   "homepage": "https://barcodes.gg/sneaker-price-api",
   "repository": {
@@ -25,21 +27,32 @@
   "bugs": {
     "url": "https://github.com/Murked/barcodes-js-sdk/issues"
   },
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
     }
   },
+  "files": [
+    "dist"
+  ],
   "sideEffects": false,
   "scripts": {
     "build": "tsup",
-    "dev": "tsup --watch"
+    "dev": "tsup --watch",
+    "prepare": "tsup",
+    "test": "node test.mjs"
   },
-  "dependencies": {
+  "devDependencies": {
     "tsup": "^8.5.1",
     "typescript": "^6.0.2"
   }

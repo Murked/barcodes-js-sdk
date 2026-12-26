@@ -11,6 +11,12 @@ You need an API token from [Barcodes.gg](https://barcodes.gg/sneaker-price-api).
 npm install @barcodesgg/sdk
 ```
 
+Use version 1.2.0 or later. The npm packages before 1.2.0 have no built files, so an import fails. You can also install from GitHub:
+
+```bash
+npm install github:Murked/barcodes-js-sdk
+```
+
 ## Quick start
 
 ```ts
@@ -49,6 +55,7 @@ Client usage:
 - `sdk.products.search(...)`
 - `sdk.barcodes.lookup(...)` / `sdk.barcodes.lookupBulk(...)`
 - `sdk.prices.byStyleCode(...)` / `sdk.prices.byBarcode(...)` / `sdk.prices.batch(...)` / `sdk.prices.history(...)`
+- `sdk.prices.sold(...)` / `sdk.prices.soldFilters(...)`
 - `sdk.customs.tariffs(...)` / `sdk.customs.estimate(...)`
 - `sdk.tokens.usage()`
 - `sdk.client.lastQuota` (`{ callsCost, callsRemaining }` parsed from `X-Calls-Cost` / `X-Calls-Remaining`)
@@ -231,6 +238,17 @@ const estimate = await sdk.customs.estimate({
   style_code: "DD1391-100",
 });
 ```
+
+#### eBay sold prices
+
+`sold` searches the sold listings of 16 eBay sites. It works for every product, not only for sneakers.
+
+```ts
+const sold = await sdk.prices.sold({ q: "lego 75192", site: "de", condition: "new", min_price: 400, days: 30 });
+console.log(sold.summary.median, sold.summary.currency, sold.summary.units_sold);
+```
+
+All parameters are in the [documentation of the sold search](https://barcodes.gg/guide/docs/api-instructions/sold-search/).
 
 ### Tokens
 

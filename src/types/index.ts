@@ -411,6 +411,74 @@ export interface PriceHistoryResponse extends V2SuccessEnvelope {
     };
 }
 
+export interface SoldSearchQuery {
+    /** Send q, barcode or style_code. */
+    q?: string;
+    barcode?: string;
+    style_code?: string;
+    size?: string;
+    site?: "com" | "co.uk" | "de" | "fr" | "it" | "es" | "ca" | "com.au" | "at" | "ch" | "ie" | "nl" | "pl" | "be-fr" | "be-nl" | "com.my" | "all";
+    category?: string;
+    raw?: boolean;
+    condition?: string;
+    buying_format?: string;
+    min_price?: number;
+    max_price?: number;
+    days?: number;
+    sold_after?: string;
+    sold_before?: string;
+    seller_country?: string;
+    buyer_country?: string;
+    top_rated?: boolean;
+    authenticity_guaranteed?: boolean;
+    aspects?: Record<string, string>;
+    grade?: string;
+    exclude_items?: string;
+    sort?: "newest" | "oldest" | "price_high" | "price_low" | "units_high" | "units_low" | "revenue_high" | "revenue_low" | "shipping_high" | "shipping_low" | "bids_high" | "bids_low";
+    page?: number;
+    count?: 10 | 20 | 50 | 100 | 200;
+}
+
+export interface SoldListing {
+    item_id: string;
+    title: string;
+    price: number;
+    currency: string;
+    shipping: number | null;
+    total: number | null;
+    units_sold: number;
+    sold_at: string;
+    format: string;
+    bids: number | null;
+    url: string;
+    image: string | null;
+}
+
+export interface SoldSummary {
+    currency: string | null;
+    median: number | null;
+    average: number | null;
+    min: number | null;
+    max: number | null;
+    units_sold: number;
+    listings_sold: number;
+    listings_unsold: number;
+    /** Sold listings divided by the sold and the unsold listings. */
+    sell_through: number | null;
+    [key: string]: unknown;
+}
+
+export interface SoldSearchResponse extends V2SuccessEnvelope {
+    query: Record<string, unknown>;
+    summary: SoldSummary;
+    has_more: boolean;
+    results: SoldListing[];
+}
+
+export interface SoldFiltersResponse extends V2SuccessEnvelope {
+    [key: string]: unknown;
+}
+
 export interface CustomsTariffsQuery {
     destination?: "DE" | "GB";
     upper_material?: string;

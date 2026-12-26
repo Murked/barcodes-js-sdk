@@ -8,7 +8,8 @@ export function getFetch(customFetch?: Fetcher): Fetcher {
     if (customFetch) return customFetch;
 
     if (typeof fetch !== "undefined") {
-        return fetch;
+        // Cloudflare Workers and browsers refuse fetch as a method of another object.
+        return (input, init) => fetch(input, init);
     }
 
     throw new Error(
