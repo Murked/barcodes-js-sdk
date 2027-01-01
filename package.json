@@ -1,6 +1,6 @@
 {
   "name": "@barcodesgg/sdk",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Official TypeScript SDK for Barcodes.gg API (barcodes, products, multi-marketplace prices, history, eBay sold prices, bulk lookup, customs)",
   "keywords": [
     "barcodes.gg",

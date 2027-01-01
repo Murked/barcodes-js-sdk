@@ -11,9 +11,14 @@ export class ApiError extends Error {
 }
 
 export class ApiHttpError extends ApiError {
+    /** Seconds to wait before the next request. Set on HTTP 429. */
+    retryAfter?: number;
+
     constructor(status: number, data?: unknown, message = "Request failed") {
         super(message, status, data);
         this.name = "ApiHttpError";
+        const wait = (data as { retry_after?: unknown } | null | undefined)?.retry_after;
+        if (typeof wait === "number") this.retryAfter = wait;
     }
 }
 

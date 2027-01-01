@@ -15,4 +15,6 @@ assert.deepEqual(urls, [
     "https://barcodes.gg/api/v2/prices/sold?q=lego&count=10&aspects[Color]=Black",
     "https://barcodes.gg/api/v2/prices/DD1391-100?sites=stockx,alias",
 ]);
+const limited = createSdk({ apiKey: "T", fetch: async () => Response.json({ error: true, retry_after: 42 }, { status: 429 }) });
+await assert.rejects(limited.prices.byStyleCode("DD1391-100"), (e) => e.status === 429 && e.retryAfter === 42);
 console.log("ok");

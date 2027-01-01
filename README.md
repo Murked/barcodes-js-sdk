@@ -300,6 +300,23 @@ main().catch((error) => {
 });
 ```
 
+## Rate limits
+
+Above the rate limit of your plan the API answers HTTP 429. The SDK throws `ApiHttpError`.
+`retryAfter` holds the seconds to wait:
+
+```ts
+import { ApiHttpError } from "@barcodesgg/sdk";
+
+try {
+  await sdk.barcodes.lookup("198729729361");
+} catch (error) {
+  if (error instanceof ApiHttpError && error.status === 429) {
+    await new Promise((r) => setTimeout(r, (error.retryAfter ?? 60) * 1000));
+  } else throw error;
+}
+```
+
 ## Types
 
 ```ts
